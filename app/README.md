@@ -64,13 +64,13 @@ Você precisa de uma chave para rodar o app. **~$5 de crédito** é suficiente p
 
 ```bash
 git clone https://github.com/linnoff88-dev/seedance2.git
-cd seedance2/app
+cd arckhe-seedance2/app
 ```
 
 Se já clonou antes, só entre na pasta `app`:
 
 ```bash
-cd caminho/para/seedance2/app
+cd caminho/para/arckhe-seedance2/app
 ```
 
 ### Passo 3 — Instalar dependências
