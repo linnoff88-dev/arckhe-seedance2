@@ -350,7 +350,7 @@ Ver [`docs/ARCKHÉ-TAXONOMY.md`](./docs/ARCKHÉ-TAXONOMY.md) — documento versi
 
 ## Relaçêo com o curso
 
-Esta app é o laboratório vivo dos módulos 3.4 e 3.5 da Trilha 3 do curso **Seedance 2.0 Mastery** ([ARCKHÉ AI](https://ARCKHÉ AI)):
+Esta app é o laboratório vivo dos módulos 3.4 e 3.5 da Trilha 3 do curso **Seedance 2.0 Mastery** ([ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-ai/)):
 
 - **Módulo 3.4** — "Construindo sua aplicaçêo" — decisões arquiteturais explicadas aqui.
 - **Módulo 3.5** — "Passo a passo construindo sua app" — tutorial do zero que produz esta app.
