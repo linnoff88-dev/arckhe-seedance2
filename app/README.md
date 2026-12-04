@@ -335,7 +335,7 @@ Ao clicar nos botões de abrir, o prompt em inglês é copiado para o clipboard 
 
 ## Taxonomia canônica
 
-Ver [`docs/ARCKHÉ-TAXONOMY.md`](./docs/ARCKHÉ-TAXONOMY.md) — documento versionado com os 6 presets ARCKHÉ, triggers, strings canônicas, routing rules e template temporal.
+Ver [`docs/ARCKHÉ-TAXONOMY.md`](https://linnoff88-dev.github.io/arckhe-seedance2/) — documento versionado com os 6 presets ARCKHÉ, triggers, strings canônicas, routing rules e template temporal.
 
 ## Roadmap v2
 
