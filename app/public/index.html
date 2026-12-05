@@ -1,13 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ARCKHÉ Prompt Engine · CARCKHÉtográfico para Seedance 2.0</title>
-  <meta name="description" content="Transforme sua ideia em prompt cARCKHÉtográfico estruturado para Seedance 2.0. Taxonomia autoral ARCKHÉ + workflow de histórias.">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>ARCKHÉ Prompt Engine · Cinematográfico para Seedance 2.0</title> <meta name="description" content="Transforme sua ideia em prompt cinematográfico estruturado para Seedance 2.0. Taxonomia autoral ARCKHÉ + workflow de histórias."> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -21,660 +43,19 @@
           }
         }
       }
-    }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background: radial-gradient(ellipse at top, #1a1a2e 0%, #0a0a0f 60%);
-      min-height: 100vh;
-    }
-    .dark body { color: #e5e5e5; }
-    .serif { font-family: 'Cormorant Garamond', serif; }
-
-    .glass {
-      background: rgba(20, 20, 32, 0.6);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .skeleton {
-      background: linear-gradient(90deg, #1f1f30 0%, #2a2a40 50%, #1f1f30 100%);
-      background-size: 200% 100%;
-      animation: shimmer 1.6s ease-in-out infinite;
-      border-radius: 8px;
-    }
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-
-    .fade-in { animation: fadeIn 0.5s ease-out; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .copied { background-color: #059669 !important; color: white !important; }
-
-    html { scroll-behavior: smooth; }
-
-    .category-glow { text-shadow: 0 0 20px rgba(250, 204, 21, 0.4); }
-
-    /* Modal backdrop */
-    .modal-backdrop {
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(4px);
-    }
-
-    /* Mode tabs */
-    .mode-tab {
-      transition: all 0.2s;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-    }
-    .mode-tab.active {
-      background: rgba(250, 204, 21, 0.1);
-      border-color: rgba(250, 204, 21, 0.4);
-      color: #6C67BD;
-    }
-
-    /* Scene card (workflow) */
-    .scene-card {
-      transition: all 0.2s;
-    }
-    .scene-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(250, 204, 21, 0.3);
-    }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="text-neutral-100 min-h-screen">
-
-  <!-- NAVBAR -->
-  <nav class="sticky top-0 z-40 backdrop-blur-sm border-b border-dark-600/50" style="background-color: rgba(10, 10, 15, 0.8);">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-      <div class="flex items-center space-x-3">
-        <span class="text-2xl">🎬</span>
-        <span class="font-bold text-lg tracking-tight">ARCKHÉ <span class="text-primary">Prompt Engine</span></span>
-      </div>
-      <div class="flex items-center space-x-3 text-sm">
-        <span id="llm-indicator" class="hidden sm:inline text-xs text-neutral-500 font-mono"></span>
-        <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-neutral-400 hover:text-primary transition-colors hidden sm:inline">ARCKHÉ AI</a>
-        <button onclick="openSettings()" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors" title="Configurações">
-          <svg class="w-4 h-4 text-neutral-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- HERO -->
-  <header class="pt-14 pb-8 px-4 sm:px-6">
-    <div class="max-w-3xl mx-auto text-center">
-      <div class="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold border border-primary/30 mb-6">
-        SEEDANCE 2.0 · TAXONOMIA ARCKHÉ v1.0
-      </div>
-      <h1 class="text-4xl sm:text-6xl font-bold mb-5 tracking-tight leading-tight">
-        Do briefing ao prompt<br>
-        <span class="serif italic text-primary">cARCKHÉtográfico</span> em 30 segundos.
-      </h1>
-      <p class="text-lg text-neutral-400 max-w-2xl mx-auto leading-relaxed mb-10">
-        Escolha: prompt único para uma cena, ou <strong class="text-primary">workflow</strong> — conte uma história e receba um fluxo de cenas conectadas.
-      </p>
-
-      <!-- MODE TABS -->
-      <div class="inline-flex rounded-xl bg-dark-800/60 p-1 gap-1">
-        <button id="tab-single" onclick="switchMode('single')" class="mode-tab active px-5 py-2.5 rounded-lg text-sm font-semibold">
-          🎬 Cena única
-        </button>
-        <button id="tab-workflow" onclick="switchMode('workflow')" class="mode-tab px-5 py-2.5 rounded-lg text-sm font-semibold text-neutral-400">
-          📖 Workflow (história)
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="px-4 sm:px-6 pb-20">
-    <div class="max-w-3xl mx-auto">
-
-      <!-- ━━━━━━━━━━━━━━━━━━ MODO CENA ÚNICA ━━━━━━━━━━━━━━━━━━ -->
-      <div id="mode-single">
-
-        <!-- INPUT CARD -->
-        <section class="glass rounded-2xl p-6 sm:p-8 mb-8 shadow-2xl">
-          <label class="block text-sm font-medium text-neutral-400 mb-3">
-            Descreva sua cena
-          </label>
-          <textarea
-            id="scene-input"
-            rows="4"
-            class="w-full p-4 bg-dark-900/80 text-neutral-100 rounded-lg border border-dark-600 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 resize-none transition-colors placeholder-neutral-600"
-            placeholder="Ex: Uma bailarina de vestido branco girando em um campo de cerejeiras ao pôr do sol. Pétalas caindo ao redor, luz dourada, atmosfera etérea."
-          ></textarea>
-
-          <div class="flex items-center justify-between mt-3 text-xs text-neutral-500">
-            <span id="char-count">0 / 4000 caracteres</span>
-            <span>Português ou inglês · 6 presets ARCKHÉ</span>
-          </div>
-
-          <!-- MOOD + VISUAL STYLE SELECTORS (two columns) -->
-          <div class="mt-5 pt-4 border-t border-dark-600/50 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <label class="text-xs font-semibold text-neutral-400 uppercase tracking-wider">🎭 Mood</label>
-              </div>
-              <select id="mood-select" class="w-full p-2.5 bg-dark-900/80 text-neutral-100 rounded-lg border border-dark-600 focus:border-primary focus:outline-none text-sm">
-                <option value="auto">🤖 Automático (IA decide)</option>
-                <option value="epic">🏔️ ARCKHÉ EPIC — grandeza</option>
-                <option value="intimist">🕯️ ARCKHÉ INTIMIST — íntimo</option>
-                <option value="urban pulse">🏙️ ARCKHÉ URBAN PULSE — urbano</option>
-                <option value="elemental">⛈️ ARCKHÉ ELEMENTAL — natureza</option>
-                <option value="dream">🌸 ARCKHÉ DREAM — onírico</option>
-                <option value="documentary">🎞️ ARCKHÉ DOCUMENTARY — observacional</option>
-              </select>
-            </div>
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <label class="text-xs font-semibold text-neutral-400 uppercase tracking-wider">🎨 Estilo</label>
-              </div>
-              <select id="style-select" class="w-full p-2.5 bg-dark-900/80 text-neutral-100 rounded-lg border border-dark-600 focus:border-primary focus:outline-none text-sm">
-                <option value="photorealistic">🎬 Fotorrealista</option>
-                <option value="anime">🎌 Anime 2D</option>
-                <option value="3d-animated">🧸 3D animado (Pixar)</option>
-                <option value="stop-motion">🪆 Stop motion</option>
-                <option value="claymation">🧱 Claymation</option>
-                <option value="watercolor">🎨 Aquarela</option>
-                <option value="oil-painting">🖼️ Pintura a óleo</option>
-                <option value="film-analog">📼 Filme analógico 35mm</option>
-                <option value="free">✨ Estilo livre</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- IMAGE REFERENCES (up to 3) -->
-          <div class="mt-5 pt-4 border-t border-dark-600/50">
-            <div class="flex items-center justify-between mb-2">
-              <label class="text-xs font-semibold text-neutral-400 uppercase tracking-wider">🖼️ Imagens de referência</label>
-              <span class="text-xs text-neutral-600">até 3 · estilo/mood (nêo copia literal)</span>
-            </div>
-            <div id="image-preview" class="flex flex-wrap gap-2 mb-2"></div>
-            <input id="image-input" type="file" accept="image/jpeg,image/png,image/webp" multiple class="hidden" onchange="handleImageUpload(event, 'single')">
-            <button type="button" onclick="document.getElementById('image-input').click()" class="w-full p-3 bg-dark-900/80 border border-dashed border-dark-600 hover:border-primary/40 rounded-lg text-sm text-neutral-400 hover:text-primary transition-colors">
-              + Adicionar imagem de referência
-            </button>
-            <div class="text-xs text-neutral-600 mt-1.5">JPG, PNG ou WebP · máx 5MB cada · o Claude analisa palette/mood/composiçêo e aplica ao prompt</div>
-          </div>
-
-          <!-- EXAMPLE LOADERS (accessory — just fill the textarea with sample text) -->
-          <div class="mt-5 pt-3 border-t border-dark-600/50">
-            <div class="text-xs text-neutral-500 mb-2">💡 Exemplos prontos (preenchem a textarea):</div>
-            <div class="flex flex-wrap gap-2">
-              <button onclick="useExample('epic')" class="text-xs px-3 py-1.5 bg-dark-700/50 hover:bg-dark-700 rounded-full text-neutral-500 hover:text-neutral-300 transition-colors border border-dark-600">figura no deserto</button>
-              <button onclick="useExample('intimist')" class="text-xs px-3 py-1.5 bg-dark-700/50 hover:bg-dark-700 rounded-full text-neutral-500 hover:text-neutral-300 transition-colors border border-dark-600">avó escrevendo carta</button>
-              <button onclick="useExample('urban')" class="text-xs px-3 py-1.5 bg-dark-700/50 hover:bg-dark-700 rounded-full text-neutral-500 hover:text-neutral-300 transition-colors border border-dark-600">skatistas em SP</button>
-              <button onclick="useExample('elemental')" class="text-xs px-3 py-1.5 bg-dark-700/50 hover:bg-dark-700 rounded-full text-neutral-500 hover:text-neutral-300 transition-colors border border-dark-600">árvore na tempestade</button>
-              <button onclick="useExample('dream')" class="text-xs px-3 py-1.5 bg-dark-700/50 hover:bg-dark-700 rounded-full text-neutral-500 hover:text-neutral-300 transition-colors border border-dark-600">bailarina em cerejeiras</button>
-              <button onclick="useExample('documentary')" class="text-xs px-3 py-1.5 bg-dark-700/50 hover:bg-dark-700 rounded-full text-neutral-500 hover:text-neutral-300 transition-colors border border-dark-600">ceramista no torno</button>
-            </div>
-          </div>
-
-          <button
-            id="generate-btn"
-            onclick="generate()"
-            class="w-full mt-6 px-6 py-4 bg-primary text-dark-900 font-bold text-base rounded-lg hover:bg-yellow-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
-          >
-            <span id="btn-label">⚡ Gerar prompt cARCKHÉtográfico</span>
-            <svg id="btn-spinner" class="hidden w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" class="opacity-25"></circle>
-              <path fill="currentColor" class="opacity-75" d="M4 12a8 8 0 018-8V0C5.37 0 0 5.37 0 12h4z"></path>
-            </svg>
-          </button>
-
-          <div id="error-msg" class="hidden mt-4 p-3 bg-red-900/20 border border-red-500/40 rounded-lg text-sm text-red-300"></div>
-        </section>
-
-        <!-- LOADING SKELETON -->
-        <section id="loading-state" class="hidden glass rounded-2xl p-6 sm:p-8 mb-8 fade-in">
-          <div class="skeleton h-4 w-32 mb-6"></div>
-          <div class="skeleton h-8 w-64 mb-6"></div>
-          <div class="grid grid-cols-2 gap-4 mb-6">
-            <div class="skeleton h-20"></div>
-            <div class="skeleton h-20"></div>
-          </div>
-          <div class="skeleton h-48 mb-4"></div>
-          <div class="text-center text-sm text-neutral-500 mt-6">
-            Gerando prompt cARCKHÉtográfico · ~15-30s
-          </div>
-        </section>
-
-        <!-- RESULT -->
-        <section id="result" class="hidden fade-in">
-
-          <!-- Analysis -->
-          <div class="glass rounded-2xl p-6 sm:p-8 mb-6">
-            <div class="flex items-center justify-between flex-wrap gap-4 mb-6">
-              <div>
-                <div class="text-xs uppercase tracking-wider text-neutral-500 mb-1">Categoria ARCKHÉ</div>
-                <div id="result-category" class="text-2xl sm:text-3xl font-bold text-primary category-glow"></div>
-              </div>
-              <button onclick="regenerate()" class="text-xs px-4 py-2 bg-dark-700 hover:bg-dark-600 rounded-lg text-neutral-400 hover:text-primary transition-colors border border-dark-600 flex items-center space-x-2">
-                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
-                <span>Gerar outra</span>
-              </button>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-              <div class="bg-dark-900/50 rounded-lg p-4 border border-dark-600">
-                <div class="text-xs uppercase tracking-wider text-neutral-500 mb-2">Sistema de cores</div>
-                <div id="result-colors" class="text-sm text-neutral-300 leading-relaxed"></div>
-              </div>
-              <div class="bg-dark-900/50 rounded-lg p-4 border border-dark-600">
-                <div class="text-xs uppercase tracking-wider text-neutral-500 mb-2">Estilo de câmera</div>
-                <div id="result-camera" class="text-sm text-neutral-300 leading-relaxed"></div>
-              </div>
-            </div>
-
-            <div class="bg-dark-900/50 rounded-lg p-4 border border-dark-600">
-              <div class="text-xs uppercase tracking-wider text-neutral-500 mb-2">Técnicas</div>
-              <div id="result-techniques" class="flex flex-wrap gap-2"></div>
-            </div>
-          </div>
-
-          <!-- English prompt -->
-          <div class="glass rounded-2xl p-6 sm:p-8 mb-6">
-            <div class="flex items-center justify-between mb-4">
-              <h3 class="text-lg font-bold flex items-center space-x-2">
-                <span>🇬🇧</span>
-                <span>Prompt em inglês</span>
-                <span class="text-xs font-normal text-neutral-500">(cole na fal.ai / kie.ai)</span>
-              </h3>
-              <button data-copy-target="result-en" class="copy-btn text-xs px-3 py-1.5 bg-dark-700 hover:bg-dark-600 rounded-lg text-neutral-300 border border-dark-600 transition-colors">📋 Copiar</button>
-            </div>
-            <pre id="result-en" class="bg-dark-900/80 rounded-lg p-4 text-xs sm:text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed border border-dark-600 max-h-96 overflow-y-auto"></pre>
-          </div>
-
-          <!-- Portuguese prompt -->
-          <div class="glass rounded-2xl p-6 sm:p-8 mb-6">
-            <div class="flex items-center justify-between mb-4">
-              <h3 class="text-lg font-bold flex items-center space-x-2">
-                <span>🇧🇷</span>
-                <span>Prompt em português</span>
-                <span class="text-xs font-normal text-neutral-500">(referência)</span>
-              </h3>
-              <button data-copy-target="result-pt" class="copy-btn text-xs px-3 py-1.5 bg-dark-700 hover:bg-dark-600 rounded-lg text-neutral-300 border border-dark-600 transition-colors">📋 Copiar</button>
-            </div>
-            <pre id="result-pt" class="bg-dark-900/80 rounded-lg p-4 text-xs sm:text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed border border-dark-600 max-h-96 overflow-y-auto"></pre>
-          </div>
-
-          <!-- Dialogue (optional) -->
-          <div id="result-dialogue-wrap" class="hidden glass rounded-2xl p-6 sm:p-8 mb-6">
-            <h3 class="text-lg font-bold mb-4 flex items-center space-x-2">
-              <span>💬</span>
-              <span>Diálogo</span>
-              <span class="text-xs font-normal text-neutral-500">(cena dialogada)</span>
-            </h3>
-            <div id="result-dialogue" class="space-y-3"></div>
-          </div>
-
-          <!-- Recommendations -->
-          <div class="glass rounded-2xl p-6 sm:p-8 mb-6">
-            <h3 class="text-lg font-bold mb-4 flex items-center space-x-2">
-              <span>💡</span>
-              <span>Recomendações técnicas</span>
-            </h3>
-            <ol id="result-recs" class="space-y-3 text-sm text-neutral-300"></ol>
-          </div>
-
-          <!-- Action buttons -->
-          <div class="glass rounded-2xl p-6 sm:p-8 mb-6">
-            <div class="text-xs uppercase tracking-wider text-neutral-500 mb-4">Rodar agora</div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <button id="btn-fal" class="open-btn px-5 py-3 bg-gradient-to-br from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-semibold rounded-lg transition-colors flex items-center justify-center space-x-2" data-target="fal">
-                <span>🎬</span>
-                <span>Abrir na fal.ai</span>
-              </button>
-              <button id="btn-kie" class="open-btn px-5 py-3 bg-gradient-to-br from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-semibold rounded-lg transition-colors flex items-center justify-center space-x-2" data-target="kie">
-                <span>🎬</span>
-                <span>Abrir na kie.ai</span>
-              </button>
-              <button id="btn-render-api" onclick="renderViaApi()" class="px-5 py-3 bg-gradient-to-br from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold rounded-lg transition-colors flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
-                <span>⚡</span>
-                <span>Gerar via API</span>
-              </button>
-            </div>
-            <div id="render-api-status" class="mt-3 text-xs text-neutral-500 text-center">
-              Configure uma API key no ⚙️ para ativar "Gerar via API"
-            </div>
-          </div>
-
-          <!-- Next scene suggestions -->
-          <div class="glass rounded-2xl p-6 sm:p-8 mb-6">
-            <h3 class="text-lg font-bold mb-2 flex items-center space-x-2">
-              <span>✨</span>
-              <span>Continuar a história?</span>
-            </h3>
-            <p class="text-xs text-neutral-500 mb-4">Clique em uma sugestêo para gerar o próximo prompt automaticamente</p>
-            <div id="result-next" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-          </div>
-
-          <!-- New scene -->
-          <div class="text-center">
-            <button onclick="resetAll()" class="text-sm text-neutral-400 hover:text-primary transition-colors">
-              ← Nova cena do zero
-            </button>
-          </div>
-
-        </section>
-      </div>
-
-      <!-- ━━━━━━━━━━━━━━━━━━ MODO WORKFLOW ━━━━━━━━━━━━━━━━━━ -->
-      <div id="mode-workflow" class="hidden">
-
-        <section class="glass rounded-2xl p-6 sm:p-8 mb-8 shadow-2xl">
-          <label class="block text-sm font-medium text-neutral-400 mb-3">
-            Conte sua história (ideia, arco, narrativa)
-          </label>
-          <textarea
-            id="story-input"
-            rows="6"
-            class="w-full p-4 bg-dark-900/80 text-neutral-100 rounded-lg border border-dark-600 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 resize-none transition-colors placeholder-neutral-600"
-            placeholder="Ex: Uma avó no sertêo mineiro acorda ao amanhecer. Ela prepara pêo de queijo na cozinha antiga enquanto o neto chega do terreiro trazendo ovos frescos. Eles comem juntos à mesa de madeira, riem baixinho. Depois ela o leva pela mêo pelo quintal onde florescem begônias. No final, o neto corre sozinho pelo milharal enquanto ela observa da porta, sorrindo."
-          ></textarea>
-
-          <div class="flex items-center justify-between mt-3 text-xs text-neutral-500">
-            <span id="story-char-count">0 / 8000 caracteres</span>
-            <span>O sistema cria 5-8 cenas conectadas</span>
-          </div>
-
-          <!-- VISUAL STYLE FOR WORKFLOW -->
-          <div class="mt-5 pt-4 border-t border-dark-600/50">
-            <div class="flex items-center justify-between mb-2">
-              <label class="text-xs font-semibold text-neutral-400 uppercase tracking-wider">🎨 Estilo visual da história</label>
-              <span class="text-xs text-neutral-600">aplicado a todas as cenas</span>
-            </div>
-            <select id="story-style-select" class="w-full p-2.5 bg-dark-900/80 text-neutral-100 rounded-lg border border-dark-600 focus:border-primary focus:outline-none text-sm">
-              <option value="photorealistic">🎬 Fotorrealista (padrêo)</option>
-              <option value="anime">🎌 Anime 2D (Ghibli / Shinkai)</option>
-              <option value="3d-animated">🧸 3D animado (Pixar / DreamWorks)</option>
-              <option value="stop-motion">🪆 Stop motion (Laika / Aardman)</option>
-              <option value="claymation">🧱 Claymation (massinha)</option>
-              <option value="watercolor">🎨 Aquarela</option>
-              <option value="oil-painting">🖼️ Pintura a óleo</option>
-              <option value="film-analog">📼 Filme analógico 35mm</option>
-              <option value="free">✨ Estilo livre (IA decide)</option>
-            </select>
-          </div>
-
-          <!-- IMAGE REFERENCES FOR WORKFLOW (same as single mode) -->
-          <div class="mt-5 pt-4 border-t border-dark-600/50">
-            <div class="flex items-center justify-between mb-2">
-              <label class="text-xs font-semibold text-neutral-400 uppercase tracking-wider">🖼️ Imagens de referência da história</label>
-              <span class="text-xs text-neutral-600">até 3 · aplicadas a todas as cenas</span>
-            </div>
-            <div id="story-image-preview" class="flex flex-wrap gap-2 mb-2"></div>
-            <input id="story-image-input" type="file" accept="image/jpeg,image/png,image/webp" multiple class="hidden" onchange="handleImageUpload(event, 'story')">
-            <button type="button" onclick="document.getElementById('story-image-input').click()" class="w-full p-3 bg-dark-900/80 border border-dashed border-dark-600 hover:border-primary/40 rounded-lg text-sm text-neutral-400 hover:text-primary transition-colors">
-              + Adicionar imagem de referência
-            </button>
-          </div>
-
-          <button
-            id="story-btn"
-            onclick="generateStory()"
-            class="w-full mt-6 px-6 py-4 bg-primary text-dark-900 font-bold text-base rounded-lg hover:bg-yellow-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
-          >
-            <span id="story-btn-label">📖 Criar fluxo de cenas</span>
-            <svg id="story-btn-spinner" class="hidden w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" class="opacity-25"></circle>
-              <path fill="currentColor" class="opacity-75" d="M4 12a8 8 0 018-8V0C5.37 0 0 5.37 0 12h4z"></path>
-            </svg>
-          </button>
-
-          <div id="story-error" class="hidden mt-4 p-3 bg-red-900/20 border border-red-500/40 rounded-lg text-sm text-red-300"></div>
-        </section>
-
-        <!-- Loading scene list -->
-        <section id="story-loading" class="hidden glass rounded-2xl p-6 sm:p-8 mb-8 fade-in">
-          <div class="skeleton h-4 w-40 mb-4"></div>
-          <div class="skeleton h-20 mb-3"></div>
-          <div class="skeleton h-20 mb-3"></div>
-          <div class="skeleton h-20 mb-3"></div>
-          <div class="text-center text-sm text-neutral-500 mt-6">
-            Estruturando fluxo de cenas · ~20-40s
-          </div>
-        </section>
-
-        <!-- Scene flow result -->
-        <section id="story-result" class="hidden fade-in">
-          <div class="glass rounded-2xl p-6 sm:p-8 mb-6">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="text-lg font-bold flex items-center space-x-2">
-                <span>📖</span>
-                <span id="story-title">Fluxo de cenas</span>
-              </h3>
-              <button onclick="regenerateStory()" class="text-xs px-3 py-1.5 bg-dark-700 hover:bg-dark-600 rounded-lg text-neutral-300 border border-dark-600 transition-colors">🔄 Refazer</button>
-            </div>
-            <p id="story-synopsis" class="text-sm text-neutral-400 mb-6"></p>
-
-            <div id="scene-cards" class="space-y-4"></div>
-
-            <div class="mt-8 p-5 rounded-xl bg-dark-900/50 border border-dark-600">
-              <div class="flex items-start space-x-3">
-                <span class="text-xl">🚧</span>
-                <div class="text-sm text-neutral-400">
-                  <strong class="text-neutral-300">"Executar tudo via API"</strong> — botêo de renderizar o fluxo inteiro na fal.ai/kie.ai em batch. <span class="text-primary">Próxima versêo.</span>
-                </div>
-              </div>
-              <button disabled class="w-full mt-4 px-5 py-3 bg-dark-700 text-neutral-500 font-semibold rounded-lg cursor-not-allowed border border-dark-600">
-                ⚡ Executar tudo via API (em breve)
-              </button>
-            </div>
-          </div>
-
-          <div class="text-center mt-6">
-            <button onclick="resetStory()" class="text-sm text-neutral-400 hover:text-primary transition-colors">
-              ← Nova história
-            </button>
-          </div>
-        </section>
-      </div>
-
-      <!-- COMO FUNCIONA -->
-      <section id="como-funciona" class="mt-20 pt-10 border-t border-dark-600/50">
-        <h2 class="text-2xl font-bold mb-6 text-center">Como funciona</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          <div class="glass rounded-xl p-5">
-            <div class="text-3xl mb-3">1️⃣</div>
-            <h3 class="font-bold mb-2">Você descreve</h3>
-            <p class="text-sm text-neutral-400">Uma cena única ou uma história inteira — em português ou inglês.</p>
-          </div>
-          <div class="glass rounded-xl p-5">
-            <div class="text-3xl mb-3">2️⃣</div>
-            <h3 class="font-bold mb-2">A IA estrutura</h3>
-            <p class="text-sm text-neutral-400">Claude Sonnet 4.6 + taxonomia ARCKHÉ gera prompt(s) no template [0s][3s][6s].</p>
-          </div>
-          <div class="glass rounded-xl p-5">
-            <div class="text-3xl mb-3">3️⃣</div>
-            <h3 class="font-bold mb-2">Você renderiza</h3>
-            <p class="text-sm text-neutral-400">Copie, abra na fal.ai/kie.ai, ou (com API key) gere direto na nossa app.</p>
-          </div>
-        </div>
-      </section>
-
-    </div>
-  </main>
-
-  <!-- SETTINGS MODAL -->
-  <div id="settings-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-start justify-center pt-20 px-4" onclick="if(event.target===this) closeSettings()">
-    <div class="glass rounded-2xl max-w-lg w-full p-6 sm:p-8 fade-in shadow-2xl">
-      <div class="flex items-center justify-between mb-5">
-        <h2 class="text-xl font-bold flex items-center space-x-2">
-          <span>⚙️</span>
-          <span>Configurações</span>
-        </h2>
-        <button onclick="closeSettings()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button>
-      </div>
-
-      <p class="text-sm text-neutral-400 mb-6">
-        Tudo fica salvo só no seu navegador (<code>localStorage</code>). Nada é enviado ao servidor exceto quando você clica em gerar.
-      </p>
-
-      <div class="max-h-[60vh] overflow-y-auto pr-2 space-y-6">
-
-        <!-- LLM SECTION -->
-        <div>
-          <h3 class="text-xs font-semibold text-primary uppercase tracking-wider mb-3">🧠 LLM (geraçêo de prompts)</h3>
-
-          <div class="mb-3">
-            <label class="block text-sm text-neutral-400 mb-2">Método de autenticaçêo</label>
-            <select id="llm-auth" onchange="toggleLlmKeyField()" class="w-full p-3 bg-dark-900/80 text-neutral-100 rounded-lg border border-dark-600 focus:border-primary focus:outline-none text-sm">
-              <option value="oauth">Claude OAuth (local, Max/Pro)</option>
-              <option value="anthropic-api">Anthropic API direta</option>
-              <option value="openrouter">OpenRouter (unificado)</option>
-            </select>
-            <p class="text-xs text-neutral-500 mt-1.5" id="llm-auth-hint">
-              Usa seu login Claude Code local. Custo $0. Compartilha quota com Claude Code CLI.
-            </p>
-          </div>
-
-          <div id="llm-key-wrap" class="mb-3 hidden">
-            <label class="flex items-center justify-between mb-2">
-              <span class="text-sm text-neutral-300" id="llm-key-label">API Key</span>
-              <a href="#" target="_blank" class="text-xs text-primary hover:text-yellow-300" id="llm-key-link">pegar chave →</a>
-            </label>
-            <input
-              id="llm-key"
-              type="password"
-              class="w-full p-3 bg-dark-900/80 text-neutral-100 rounded-lg border border-dark-600 focus:border-primary focus:outline-none text-sm font-mono"
-              placeholder="sk-..."
-            >
-          </div>
-
-          <div class="mb-2">
-            <label class="block text-sm text-neutral-400 mb-2">Modelo</label>
-            <select id="llm-model" class="w-full p-3 bg-dark-900/80 text-neutral-100 rounded-lg border border-dark-600 focus:border-primary focus:outline-none text-sm">
-              <option value="claude-sonnet-4-5">Claude Sonnet 4.5 (rápido, padrêo)</option>
-              <option value="claude-sonnet-4-6">Claude Sonnet 4.6</option>
-              <option value="claude-opus-4-6">Claude Opus 4.6 (mais caro)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="border-t border-dark-600"></div>
-
-        <!-- VIDEO RENDER SECTION -->
-        <div>
-          <h3 class="text-xs font-semibold text-primary uppercase tracking-wider mb-3">🎬 Renderizaçêo de vídeo</h3>
-          <p class="text-xs text-neutral-500 mb-4">Chaves para o botêo "Gerar via API" renderizar o vídeo direto.</p>
-
-          <!-- fal.ai key -->
-          <div class="mb-3">
-            <label class="flex items-center justify-between mb-2">
-              <span class="text-sm text-neutral-300">fal.ai API Key</span>
-              <a href="https://fal.ai/dashboard/keys" target="_blank" class="text-xs text-primary hover:text-yellow-300">pegar chave →</a>
-            </label>
-            <input
-              id="fal-key"
-              type="password"
-              class="w-full p-3 bg-dark-900/80 text-neutral-100 rounded-lg border border-dark-600 focus:border-primary focus:outline-none text-sm font-mono"
-              placeholder="fal-..."
-            >
-          </div>
-
-          <!-- kie.ai key -->
-          <div class="mb-3">
-            <label class="flex items-center justify-between mb-2">
-              <span class="text-sm text-neutral-300">kie.ai API Key</span>
-              <a href="https://kie.ai/dashboard/api-keys" target="_blank" class="text-xs text-primary hover:text-yellow-300">pegar chave →</a>
-            </label>
-            <input
-              id="kie-key"
-              type="password"
-              class="w-full p-3 bg-dark-900/80 text-neutral-100 rounded-lg border border-dark-600 focus:border-primary focus:outline-none text-sm font-mono"
-              placeholder="sk-..."
-            >
-          </div>
-
-          <!-- Default provider -->
-          <div>
-            <label class="block text-sm text-neutral-400 mb-2">Provider padrêo do botêo "Gerar via API"</label>
-            <select id="default-provider" class="w-full p-3 bg-dark-900/80 text-neutral-100 rounded-lg border border-dark-600 focus:border-primary focus:outline-none text-sm">
-              <option value="fal">fal.ai</option>
-              <option value="kie">kie.ai</option>
-            </select>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="flex gap-3 mt-8">
-        <button onclick="saveSettings()" class="flex-1 px-5 py-3 bg-primary text-dark-900 font-bold rounded-lg hover:bg-yellow-300 transition-colors">
-          Salvar
-        </button>
-        <button onclick="clearSettings()" class="px-5 py-3 bg-dark-700 hover:bg-dark-600 text-neutral-300 font-semibold rounded-lg border border-dark-600 transition-colors text-sm">
-          Limpar
-        </button>
-      </div>
-
-      <div id="settings-status" class="hidden mt-4 p-3 rounded-lg text-sm"></div>
-    </div>
-  </div>
-
-  <!-- FOOTER -->
-  <footer class="border-t border-dark-600/50 py-8 mt-10">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center text-sm text-neutral-500">
-      <p class="mb-2">ARCKHÉ Prompt Engine · <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-primary hover:text-yellow-300">ARCKHÉ AI</a> · 2026</p>
-      <p class="text-xs">Taxonomia autoral ARCKHÉ v1.0 · Powered by Claude Sonnet 4.6 · Open source</p>
-    </div>
-  </footer>
-
-  <!-- SCRIPTS -->
-  <script>
-    // ═══════════════════════════════════════════════════════
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif;background:radial-gradient(ellipse at top,#1a1a2e 0,#0a0a0f 60%);min-height:100vh}.dark body{color:#e5e5e5}.serif{font-family:'Cormorant Garamond',serif}.glass{background:rgba(20,20,32,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.06)}.skeleton{background:linear-gradient(90deg,#1f1f30 0,#2a2a40 50%,#1f1f30 100%);background-size:200% 100%;animation:shimmer 1.6s ease-in-out infinite;border-radius:8px}@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}.fade-in{animation:fadeIn .5s ease-out}@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.copied{background-color:#059669!important;color:#fff!important}html{scroll-behavior:smooth}.category-glow{text-shadow:0 0 20px rgba(250,204,21,.4)}.modal-backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(4px)}.mode-tab{transition:all .2s;border:1px solid rgba(255,255,255,.06)}.mode-tab.active{background:rgba(250,204,21,.1);border-color:rgba(250,204,21,.4);color:#6c67bd}.scene-card{transition:all .2s}.scene-card:hover{transform:translateY(-2px);border-color:rgba(250,204,21,.3)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-40 backdrop-blur-sm border-b border-dark-600/50" style="background-color:rgba(10,10,15,.8)"> <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between"> <div class="flex items-center space-x-3"> <span class="text-2xl">🎬</span> <span class="font-bold text-lg tracking-tight">ARCKHÉ <span class="text-primary">Prompt Engine</span></span> </div> <div class="flex items-center space-x-3 text-sm"> <span id="llm-indicator" class="hidden sm:inline text-xs text-neutral-500 font-mono"></span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-neutral-400 hover:text-primary transition-colors hidden sm:inline">Arckhé</a> <button onclick="openSettings()" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors" title="Configurações"> <svg class="w-4 h-4 text-neutral-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"> <circle cx="12" cy="12" r="3"/> <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/> </svg> </button> </div> </div> </nav> <header class="pt-14 pb-8 px-4 sm:px-6"> <div class="max-w-3xl mx-auto text-center"> <div class="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold border border-primary/30 mb-6"> SEEDANCE 2.0 · TAXONOMIA ARCKHÉ v1.0 </div> <h1 class="text-4xl sm:text-6xl font-bold mb-5 tracking-tight leading-tight"> Do briefing ao prompt<br> <span class="serif italic text-primary">cinematográfico</span> em 30 segundos. </h1> <p class="text-lg text-neutral-400 max-w-2xl mx-auto leading-relaxed mb-10"> Escolha: prompt único para uma cena, ou <strong class="text-primary">workflow</strong> — conte uma história e receba um fluxo de cenas conectadas. </p> <div class="inline-flex rounded-xl bg-dark-800/60 p-1 gap-1"> <button id="tab-single" onclick="switchMode('single')" class="mode-tab active px-5 py-2.5 rounded-lg text-sm font-semibold"> 🎬 Cena única </button> <button id="tab-workflow" onclick="switchMode('workflow')" class="mode-tab px-5 py-2.5 rounded-lg text-sm font-semibold text-neutral-400"> 📖 Workflow (história) </button> </div> </div> </header> <main class="px-4 sm:px-6 pb-20"> <div class="max-w-3xl mx-auto"> <div id="mode-single"> <section class="glass rounded-2xl p-6 sm:p-8 mb-8 shadow-2xl"> <label class="block text-sm font-medium text-neutral-400 mb-3"> Descreva sua cena </label> <textarea id="scene-input" rows="4" class="w-full p-4 bg-dark-900/80 text-neutral-100 rounded-lg border border-dark-600 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 resize-none transition-colors placeholder-neutral-600" placeholder="Ex: Uma bailarina de vestido branco girando em um campo de cerejeiras ao pôr do sol. Pétalas caindo ao redor, luz dourada, atmosfera etérea."></textarea> <div class="flex items-center justify-between mt-3 text-xs text-neutral-500"> <span id="char-count">0 / 4000 caracteres</span> <span>Português ou inglês · 6 presets ARCKHÉ</span> </div> <div class="mt-5 pt-4 border-t border-dark-600/50 grid grid-cols-1 sm:grid-cols-2 gap-3"> <div> <div class="flex items-center justify-between mb-2"> <label class="text-xs font-semibold text-neutral-400 uppercase tracking-wider">🎭 Mood</label> </div> <select id="mood-select" class="w-full p-2.5 bg-dark-900/80 text-neutral-100 rounded-lg border border-dark-600 focus:border-primary focus:outline-none text-sm"> <option value="auto">🤖 Automático (IA decide)</option> <option value="epic">🏔️ ARCKHÉ EPIC — grandeza</option> <option value="intimist">🕯️ ARCKHÉ INTIMIST — íntimo</option> <option value="urban pulse">🏙️ ARCKHÉ URBAN PULSE — urbano</option> <option value="elemental">⛈️ ARCKHÉ ELEMENTAL — natureza</option> <option value="dream">🌸 ARCKHÉ DREAM — onírico</option> <option value="documentary">🎞️ ARCKHÉ DOCUMENTARY — observacional</option> </select> </div> <div> <div class="flex items-center justify-between mb-2"> <label class="text-xs font-semibold text-neutral-400 uppercase tracking-wider">🎨 Estilo</label> </div> <select id="style-select" class="w-full p-2.5 bg-dark-900/80 text-neutral-100 rounded-lg border border-dark-600 focus:border-primary focus:outline-none text-sm"> <option value="photorealistic">🎬 Fotorrealista</option> <option value="anime">🎌 Anime 2D</option> <option value="3d-animated">🧸 3D animado (Pixar)</option> <option value="stop-motion">🪆 Stop motion</option> <option value="claymation">🧱 Claymation</option> <option value="watercolor">🎨 Aquarela</option> <option value="oil-painting">🖼️ Pintura a óleo</option> <option value="film-analog">📼 Filme analógico 35mm</option> <option value="free">✨ Estilo livre</option> </select> </div> </div> <div class="mt-5 pt-4 border-t border-dark-600/50"> <div class="flex items-center justify-between mb-2"> <label class="text-xs font-semibold text-neutral-400 uppercase tracking-wider">🖼️ Imagens de referência</label> <span class="text-xs text-neutral-600">até 3 · estilo/mood (não copia literal)</span> </div> <div id="image-preview" class="flex flex-wrap gap-2 mb-2"></div> <input id="image-input" type="file" accept="image/jpeg,image/png,image/webp" multiple="multiple" class="hidden" onchange="handleImageUpload(event, 'single')"> <button type="button" onclick="document.getElementById('image-input').click()" class="w-full p-3 bg-dark-900/80 border border-dashed border-dark-600 hover:border-primary/40 rounded-lg text-sm text-neutral-400 hover:text-primary transition-colors"> + Adicionar imagem de referência </button> <div class="text-xs text-neutral-600 mt-1.5">JPG, PNG ou WebP · máx 5MB cada · o Claude analisa palette/mood/composição e aplica ao prompt</div> </div> <div class="mt-5 pt-3 border-t border-dark-600/50"> <div class="text-xs text-neutral-500 mb-2">💡 Exemplos prontos (preenchem a textarea):</div> <div class="flex flex-wrap gap-2"> <button onclick="useExample('epic')" class="text-xs px-3 py-1.5 bg-dark-700/50 hover:bg-dark-700 rounded-full text-neutral-500 hover:text-neutral-300 transition-colors border border-dark-600">figura no deserto</button> <button onclick="useExample('intimist')" class="text-xs px-3 py-1.5 bg-dark-700/50 hover:bg-dark-700 rounded-full text-neutral-500 hover:text-neutral-300 transition-colors border border-dark-600">avó escrevendo carta</button> <button onclick="useExample('urban')" class="text-xs px-3 py-1.5 bg-dark-700/50 hover:bg-dark-700 rounded-full text-neutral-500 hover:text-neutral-300 transition-colors border border-dark-600">skatistas em SP</button> <button onclick="useExample('elemental')" class="text-xs px-3 py-1.5 bg-dark-700/50 hover:bg-dark-700 rounded-full text-neutral-500 hover:text-neutral-300 transition-colors border border-dark-600">árvore na tempestade</button> <button onclick="useExample('dream')" class="text-xs px-3 py-1.5 bg-dark-700/50 hover:bg-dark-700 rounded-full text-neutral-500 hover:text-neutral-300 transition-colors border border-dark-600">bailarina em cerejeiras</button> <button onclick="useExample('documentary')" class="text-xs px-3 py-1.5 bg-dark-700/50 hover:bg-dark-700 rounded-full text-neutral-500 hover:text-neutral-300 transition-colors border border-dark-600">ceramista no torno</button> </div> </div> <button id="generate-btn" onclick="generate()" class="w-full mt-6 px-6 py-4 bg-primary text-dark-900 font-bold text-base rounded-lg hover:bg-yellow-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"> <span id="btn-label">⚡ Gerar prompt cinematográfico</span> <svg id="btn-spinner" class="hidden w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24"> <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" class="opacity-25"></circle> <path fill="currentColor" class="opacity-75" d="M4 12a8 8 0 018-8V0C5.37 0 0 5.37 0 12h4z"></path> </svg> </button> <div id="error-msg" class="hidden mt-4 p-3 bg-red-900/20 border border-red-500/40 rounded-lg text-sm text-red-300"></div> </section> <section id="loading-state" class="hidden glass rounded-2xl p-6 sm:p-8 mb-8 fade-in"> <div class="skeleton h-4 w-32 mb-6"></div> <div class="skeleton h-8 w-64 mb-6"></div> <div class="grid grid-cols-2 gap-4 mb-6"> <div class="skeleton h-20"></div> <div class="skeleton h-20"></div> </div> <div class="skeleton h-48 mb-4"></div> <div class="text-center text-sm text-neutral-500 mt-6"> Gerando prompt cinematográfico · ~15-30s </div> </section> <section id="result" class="hidden fade-in"> <div class="glass rounded-2xl p-6 sm:p-8 mb-6"> <div class="flex items-center justify-between flex-wrap gap-4 mb-6"> <div> <div class="text-xs uppercase tracking-wider text-neutral-500 mb-1">Categoria ARCKHÉ</div> <div id="result-category" class="text-2xl sm:text-3xl font-bold text-primary category-glow"></div> </div> <button onclick="regenerate()" class="text-xs px-4 py-2 bg-dark-700 hover:bg-dark-600 rounded-lg text-neutral-400 hover:text-primary transition-colors border border-dark-600 flex items-center space-x-2"> <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg> <span>Gerar outra</span> </button> </div> <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6"> <div class="bg-dark-900/50 rounded-lg p-4 border border-dark-600"> <div class="text-xs uppercase tracking-wider text-neutral-500 mb-2">Sistema de cores</div> <div id="result-colors" class="text-sm text-neutral-300 leading-relaxed"></div> </div> <div class="bg-dark-900/50 rounded-lg p-4 border border-dark-600"> <div class="text-xs uppercase tracking-wider text-neutral-500 mb-2">Estilo de câmera</div> <div id="result-camera" class="text-sm text-neutral-300 leading-relaxed"></div> </div> </div> <div class="bg-dark-900/50 rounded-lg p-4 border border-dark-600"> <div class="text-xs uppercase tracking-wider text-neutral-500 mb-2">Técnicas</div> <div id="result-techniques" class="flex flex-wrap gap-2"></div> </div> </div> <div class="glass rounded-2xl p-6 sm:p-8 mb-6"> <div class="flex items-center justify-between mb-4"> <h3 class="text-lg font-bold flex items-center space-x-2"> <span>🇬🇧</span> <span>Prompt em inglês</span> <span class="text-xs font-normal text-neutral-500">(cole na fal.ai / kie.ai)</span> </h3> <button data-copy-target="result-en" class="copy-btn text-xs px-3 py-1.5 bg-dark-700 hover:bg-dark-600 rounded-lg text-neutral-300 border border-dark-600 transition-colors">📋 Copiar</button> </div> <pre id="result-en" class="bg-dark-900/80 rounded-lg p-4 text-xs sm:text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed border border-dark-600 max-h-96 overflow-y-auto"></pre> </div> <div class="glass rounded-2xl p-6 sm:p-8 mb-6"> <div class="flex items-center justify-between mb-4"> <h3 class="text-lg font-bold flex items-center space-x-2"> <span>🇧🇷</span> <span>Prompt em português</span> <span class="text-xs font-normal text-neutral-500">(referência)</span> </h3> <button data-copy-target="result-pt" class="copy-btn text-xs px-3 py-1.5 bg-dark-700 hover:bg-dark-600 rounded-lg text-neutral-300 border border-dark-600 transition-colors">📋 Copiar</button> </div> <pre id="result-pt" class="bg-dark-900/80 rounded-lg p-4 text-xs sm:text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed border border-dark-600 max-h-96 overflow-y-auto"></pre> </div> <div id="result-dialogue-wrap" class="hidden glass rounded-2xl p-6 sm:p-8 mb-6"> <h3 class="text-lg font-bold mb-4 flex items-center space-x-2"> <span>💬</span> <span>Diálogo</span> <span class="text-xs font-normal text-neutral-500">(cena dialogada)</span> </h3> <div id="result-dialogue" class="space-y-3"></div> </div> <div class="glass rounded-2xl p-6 sm:p-8 mb-6"> <h3 class="text-lg font-bold mb-4 flex items-center space-x-2"> <span>💡</span> <span>Recomendações técnicas</span> </h3> <ol id="result-recs" class="space-y-3 text-sm text-neutral-300"></ol> </div> <div class="glass rounded-2xl p-6 sm:p-8 mb-6"> <div class="text-xs uppercase tracking-wider text-neutral-500 mb-4">Rodar agora</div> <div class="grid grid-cols-1 sm:grid-cols-3 gap-3"> <button id="btn-fal" class="open-btn px-5 py-3 bg-gradient-to-br from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-semibold rounded-lg transition-colors flex items-center justify-center space-x-2" data-target="fal"> <span>🎬</span> <span>Abrir na fal.ai</span> </button> <button id="btn-kie" class="open-btn px-5 py-3 bg-gradient-to-br from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-semibold rounded-lg transition-colors flex items-center justify-center space-x-2" data-target="kie"> <span>🎬</span> <span>Abrir na kie.ai</span> </button> <button id="btn-render-api" onclick="renderViaApi()" class="px-5 py-3 bg-gradient-to-br from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold rounded-lg transition-colors flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed" disabled="disabled"> <span>⚡</span> <span>Gerar via API</span> </button> </div> <div id="render-api-status" class="mt-3 text-xs text-neutral-500 text-center"> Configure uma API key no ⚙️ para ativar "Gerar via API" </div> </div> <div class="glass rounded-2xl p-6 sm:p-8 mb-6"> <h3 class="text-lg font-bold mb-2 flex items-center space-x-2"> <span>✨</span> <span>Continuar a história?</span> </h3> <p class="text-xs text-neutral-500 mb-4">Clique em uma sugestão para gerar o próximo prompt automaticamente</p> <div id="result-next" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div> </div> <div class="text-center"> <button onclick="resetAll()" class="text-sm text-neutral-400 hover:text-primary transition-colors"> ← Nova cena do zero </button> </div> </section> </div> <div id="mode-workflow" class="hidden"> <section class="glass rounded-2xl p-6 sm:p-8 mb-8 shadow-2xl"> <label class="block text-sm font-medium text-neutral-400 mb-3"> Conte sua história (ideia, arco, narrativa) </label> <textarea id="story-input" rows="6" class="w-full p-4 bg-dark-900/80 text-neutral-100 rounded-lg border border-dark-600 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 resize-none transition-colors placeholder-neutral-600" placeholder="Ex: Uma avó no sertão mineiro acorda ao amanhecer. Ela prepara pão de queijo na cozinha antiga enquanto o neto chega do terreiro trazendo ovos frescos. Eles comem juntos à mesa de madeira, riem baixinho. Depois ela o leva pela mão pelo quintal onde florescem begônias. No final, o neto corre sozinho pelo milharal enquanto ela observa da porta, sorrindo."></textarea> <div class="flex items-center justify-between mt-3 text-xs text-neutral-500"> <span id="story-char-count">0 / 8000 caracteres</span> <span>O sistema cria 5-8 cenas conectadas</span> </div> <div class="mt-5 pt-4 border-t border-dark-600/50"> <div class="flex items-center justify-between mb-2"> <label class="text-xs font-semibold text-neutral-400 uppercase tracking-wider">🎨 Estilo visual da história</label> <span class="text-xs text-neutral-600">aplicado a todas as cenas</span> </div> <select id="story-style-select" class="w-full p-2.5 bg-dark-900/80 text-neutral-100 rounded-lg border border-dark-600 focus:border-primary focus:outline-none text-sm"> <option value="photorealistic">🎬 Fotorrealista (padrão)</option> <option value="anime">🎌 Anime 2D (Ghibli / Shinkai)</option> <option value="3d-animated">🧸 3D animado (Pixar / DreamWorks)</option> <option value="stop-motion">🪆 Stop motion (Laika / Aardman)</option> <option value="claymation">🧱 Claymation (massinha)</option> <option value="watercolor">🎨 Aquarela</option> <option value="oil-painting">🖼️ Pintura a óleo</option> <option value="film-analog">📼 Filme analógico 35mm</option> <option value="free">✨ Estilo livre (IA decide)</option> </select> </div> <div class="mt-5 pt-4 border-t border-dark-600/50"> <div class="flex items-center justify-between mb-2"> <label class="text-xs font-semibold text-neutral-400 uppercase tracking-wider">🖼️ Imagens de referência da história</label> <span class="text-xs text-neutral-600">até 3 · aplicadas a todas as cenas</span> </div> <div id="story-image-preview" class="flex flex-wrap gap-2 mb-2"></div> <input id="story-image-input" type="file" accept="image/jpeg,image/png,image/webp" multiple="multiple" class="hidden" onchange="handleImageUpload(event, 'story')"> <button type="button" onclick="document.getElementById('story-image-input').click()" class="w-full p-3 bg-dark-900/80 border border-dashed border-dark-600 hover:border-primary/40 rounded-lg text-sm text-neutral-400 hover:text-primary transition-colors"> + Adicionar imagem de referência </button> </div> <button id="story-btn" onclick="generateStory()" class="w-full mt-6 px-6 py-4 bg-primary text-dark-900 font-bold text-base rounded-lg hover:bg-yellow-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"> <span id="story-btn-label">📖 Criar fluxo de cenas</span> <svg id="story-btn-spinner" class="hidden w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24"> <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" class="opacity-25"></circle> <path fill="currentColor" class="opacity-75" d="M4 12a8 8 0 018-8V0C5.37 0 0 5.37 0 12h4z"></path> </svg> </button> <div id="story-error" class="hidden mt-4 p-3 bg-red-900/20 border border-red-500/40 rounded-lg text-sm text-red-300"></div> </section> <section id="story-loading" class="hidden glass rounded-2xl p-6 sm:p-8 mb-8 fade-in"> <div class="skeleton h-4 w-40 mb-4"></div> <div class="skeleton h-20 mb-3"></div> <div class="skeleton h-20 mb-3"></div> <div class="skeleton h-20 mb-3"></div> <div class="text-center text-sm text-neutral-500 mt-6"> Estruturando fluxo de cenas · ~20-40s </div> </section> <section id="story-result" class="hidden fade-in"> <div class="glass rounded-2xl p-6 sm:p-8 mb-6"> <div class="flex items-center justify-between mb-2"> <h3 class="text-lg font-bold flex items-center space-x-2"> <span>📖</span> <span id="story-title">Fluxo de cenas</span> </h3> <button onclick="regenerateStory()" class="text-xs px-3 py-1.5 bg-dark-700 hover:bg-dark-600 rounded-lg text-neutral-300 border border-dark-600 transition-colors">🔄 Refazer</button> </div> <p id="story-synopsis" class="text-sm text-neutral-400 mb-6"></p> <div id="scene-cards" class="space-y-4"></div> <div class="mt-8 p-5 rounded-xl bg-dark-900/50 border border-dark-600"> <div class="flex items-start space-x-3"> <span class="text-xl">🚧</span> <div class="text-sm text-neutral-400"> <strong class="text-neutral-300">"Executar tudo via API"</strong> — botão de renderizar o fluxo inteiro na fal.ai/kie.ai em batch. <span class="text-primary">Próxima versão.</span> </div> </div> <button disabled="disabled" class="w-full mt-4 px-5 py-3 bg-dark-700 text-neutral-500 font-semibold rounded-lg cursor-not-allowed border border-dark-600"> ⚡ Executar tudo via API (em breve) </button> </div> </div> <div class="text-center mt-6"> <button onclick="resetStory()" class="text-sm text-neutral-400 hover:text-primary transition-colors"> ← Nova história </button> </div> </section> </div> <section id="como-funciona" class="mt-20 pt-10 border-t border-dark-600/50"> <h2 class="text-2xl font-bold mb-6 text-center">Como funciona</h2> <div class="grid grid-cols-1 sm:grid-cols-3 gap-6"> <div class="glass rounded-xl p-5"> <div class="text-3xl mb-3">1️⃣</div> <h3 class="font-bold mb-2">Você descreve</h3> <p class="text-sm text-neutral-400">Uma cena única ou uma história inteira — em português ou inglês.</p> </div> <div class="glass rounded-xl p-5"> <div class="text-3xl mb-3">2️⃣</div> <h3 class="font-bold mb-2">A IA estrutura</h3> <p class="text-sm text-neutral-400">Claude Sonnet 4.6 + taxonomia ARCKHÉ gera prompt(s) no template [0s][3s][6s].</p> </div> <div class="glass rounded-xl p-5"> <div class="text-3xl mb-3">3️⃣</div> <h3 class="font-bold mb-2">Você renderiza</h3> <p class="text-sm text-neutral-400">Copie, abra na fal.ai/kie.ai, ou (com API key) gere direto na nossa app.</p> </div> </div> </section> </div> </main> <div id="settings-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-start justify-center pt-20 px-4" onclick="if(event.target===this) closeSettings()"> <div class="glass rounded-2xl max-w-lg w-full p-6 sm:p-8 fade-in shadow-2xl"> <div class="flex items-center justify-between mb-5"> <h2 class="text-xl font-bold flex items-center space-x-2"> <span>⚙️</span> <span>Configurações</span> </h2> <button onclick="closeSettings()" class="text-neutral-400 hover:text-white text-2xl leading-none">&times;</button> </div> <p class="text-sm text-neutral-400 mb-6"> Tudo fica salvo só no seu navegador (<code>localStorage</code>). Nada é enviado ao servidor exceto quando você clica em gerar. </p> <div class="max-h-[60vh] overflow-y-auto pr-2 space-y-6"> <div> <h3 class="text-xs font-semibold text-primary uppercase tracking-wider mb-3">🧠 LLM (geração de prompts)</h3> <div class="mb-3"> <label class="block text-sm text-neutral-400 mb-2">Método de autenticação</label> <select id="llm-auth" onchange="toggleLlmKeyField()" class="w-full p-3 bg-dark-900/80 text-neutral-100 rounded-lg border border-dark-600 focus:border-primary focus:outline-none text-sm"> <option value="oauth">Claude OAuth (local, Max/Pro)</option> <option value="anthropic-api">Anthropic API direta</option> <option value="openrouter">OpenRouter (unificado)</option> </select> <p class="text-xs text-neutral-500 mt-1.5" id="llm-auth-hint"> Usa seu login Claude Code local. Custo $0. Compartilha quota com Claude Code CLI. </p> </div> <div id="llm-key-wrap" class="mb-3 hidden"> <label class="flex items-center justify-between mb-2"> <span class="text-sm text-neutral-300" id="llm-key-label">API Key</span> <a href="#" target="_blank" class="text-xs text-primary hover:text-yellow-300" id="llm-key-link">pegar chave →</a> </label> <input id="llm-key" type="password" class="w-full p-3 bg-dark-900/80 text-neutral-100 rounded-lg border border-dark-600 focus:border-primary focus:outline-none text-sm font-mono" placeholder="sk-..."> </div> <div class="mb-2"> <label class="block text-sm text-neutral-400 mb-2">Modelo</label> <select id="llm-model" class="w-full p-3 bg-dark-900/80 text-neutral-100 rounded-lg border border-dark-600 focus:border-primary focus:outline-none text-sm"> <option value="claude-sonnet-4-5">Claude Sonnet 4.5 (rápido, padrão)</option> <option value="claude-sonnet-4-6">Claude Sonnet 4.6</option> <option value="claude-opus-4-6">Claude Opus 4.6 (mais caro)</option> </select> </div> </div> <div class="border-t border-dark-600"></div> <div> <h3 class="text-xs font-semibold text-primary uppercase tracking-wider mb-3">🎬 Renderização de vídeo</h3> <p class="text-xs text-neutral-500 mb-4">Chaves para o botão "Gerar via API" renderizar o vídeo direto.</p> <div class="mb-3"> <label class="flex items-center justify-between mb-2"> <span class="text-sm text-neutral-300">fal.ai API Key</span> <a href="https://fal.ai/dashboard/keys" target="_blank" class="text-xs text-primary hover:text-yellow-300">pegar chave →</a> </label> <input id="fal-key" type="password" class="w-full p-3 bg-dark-900/80 text-neutral-100 rounded-lg border border-dark-600 focus:border-primary focus:outline-none text-sm font-mono" placeholder="fal-..."> </div> <div class="mb-3"> <label class="flex items-center justify-between mb-2"> <span class="text-sm text-neutral-300">kie.ai API Key</span> <a href="https://kie.ai/dashboard/api-keys" target="_blank" class="text-xs text-primary hover:text-yellow-300">pegar chave →</a> </label> <input id="kie-key" type="password" class="w-full p-3 bg-dark-900/80 text-neutral-100 rounded-lg border border-dark-600 focus:border-primary focus:outline-none text-sm font-mono" placeholder="sk-..."> </div> <div> <label class="block text-sm text-neutral-400 mb-2">Provider padrão do botão "Gerar via API"</label> <select id="default-provider" class="w-full p-3 bg-dark-900/80 text-neutral-100 rounded-lg border border-dark-600 focus:border-primary focus:outline-none text-sm"> <option value="fal">fal.ai</option> <option value="kie">kie.ai</option> </select> </div> </div> </div> <div class="flex gap-3 mt-8"> <button onclick="saveSettings()" class="flex-1 px-5 py-3 bg-primary text-dark-900 font-bold rounded-lg hover:bg-yellow-300 transition-colors"> Salvar </button> <button onclick="clearSettings()" class="px-5 py-3 bg-dark-700 hover:bg-dark-600 text-neutral-300 font-semibold rounded-lg border border-dark-600 transition-colors text-sm"> Limpar </button> </div> <div id="settings-status" class="hidden mt-4 p-3 rounded-lg text-sm"></div> </div> </div> <footer class="border-t border-dark-600/50 py-8 mt-10"> <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center text-sm text-neutral-500"> <p class="mb-2">ARCKHÉ Prompt Engine · <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-primary hover:text-yellow-300">Arckhé</a> · 2026</p> <p class="text-xs">Taxonomia autoral ARCKHÉ v1.0 · Powered by Claude Sonnet 4.6 · Open source</p> </div> </footer> <script> // ═══════════════════════════════════════════════════════
     // EXAMPLES
     // ═══════════════════════════════════════════════════════
     const EXAMPLES = {
       epic: "Uma figura solitária em capa marrom caminha lentamente por uma duna imensa ao amanhecer. O sol baixo projeta sombras longas sobre areia dourada. Vento leve. Paisagem vazia até o horizonte.",
-      intimist: "Uma avó escrevendo uma carta à luz de uma janela de cozinha pela manhê. Mêo idosa segurando caneta antiga, papel amarelado. Silêncio contemplativo.",
-      urban: "Skatistas em uma praça pública de Sêo Paulo ao pôr do sol. Movimento urbano ao fundo, concreto cinzento, mas uma silhueta faz uma manobra em câmera lenta destacada pela luz laranja que atravessa os prédios.",
+      intimist: "Uma avó escrevendo uma carta à luz de uma janela de cozinha pela manhê. Mão idosa segurando caneta antiga, papel amarelado. Silêncio contemplativo.",
+      urban: "Skatistas em uma praça pública de São Paulo ao pôr do sol. Movimento urbano ao fundo, concreto cinzento, mas uma silhueta faz uma manobra em câmera lenta destacada pela luz laranja que atravessa os prédios.",
       elemental: "Uma árvore solitária em um campo durante uma tempestade violenta. Raios cortando o céu preto, folhas voando, chuva forte. A árvore resiste.",
       dream: "Uma bailarina de vestido branco girando entre cerejeiras em flor ao pôr do sol. Pétalas rosa caindo ao redor dela como neve. Luz dourada mágica atravessando as flores.",
-      documentary: "Um ceramista idoso moldando um vaso no torno em seu ateliê à luz natural da janela. Mêos cobertas de argila, concentraçêo total, barulho do torno e da argila sendo trabalhada."
+      documentary: "Um ceramista idoso moldando um vaso no torno em seu ateliê à luz natural da janela. Mãos cobertas de argila, concentração total, barulho do torno e da argila sendo trabalhada."
     };
 
-    const STORY_EXAMPLE = "Uma avó no sertêo mineiro acorda ao amanhecer. Ela prepara pêo de queijo na cozinha antiga enquanto o neto chega do terreiro trazendo ovos frescos. Eles comem juntos à mesa de madeira, riem baixinho. Depois ela o leva pela mêo pelo quintal onde florescem begônias. No final, o neto corre sozinho pelo milharal enquanto ela observa da porta, sorrindo.";
+    const STORY_EXAMPLE = "Uma avó no sertão mineiro acorda ao amanhecer. Ela prepara pão de queijo na cozinha antiga enquanto o neto chega do terreiro trazendo ovos frescos. Eles comem juntos à mesa de madeira, riem baixinho. Depois ela o leva pela mão pelo quintal onde florescem begônias. No final, o neto corre sozinho pelo milharal enquanto ela observa da porta, sorrindo.";
 
     // ═══════════════════════════════════════════════════════
     // STATE
@@ -797,7 +178,7 @@
         label.textContent = 'Anthropic API Key';
         link.href = 'https://console.anthropic.com/settings/keys';
         link.textContent = 'pegar chave →';
-        hint.textContent = 'Chamada direta à API da Anthropic. Cobra por token (~$0,02/geraçêo).';
+        hint.textContent = 'Chamada direta à API da Anthropic. Cobra por token (~$0,02/geração).';
       } else if (auth === 'openrouter') {
         wrap.classList.remove('hidden');
         label.textContent = 'OpenRouter API Key';
@@ -867,7 +248,7 @@
       updateRenderApiButton();
       updateLlmIndicator();
       const status = document.getElementById('settings-status');
-      status.textContent = 'Configurações limpas. OAuth local ainda funciona como padrêo.';
+      status.textContent = 'Configurações limpas. OAuth local ainda funciona como padrão.';
       status.className = 'mt-4 p-3 rounded-lg text-sm bg-amber-900/20 border border-amber-500/40 text-amber-300';
       status.classList.remove('hidden');
     }
@@ -1051,7 +432,7 @@
 
     function setLoading(loading) {
       btn.disabled = loading;
-      btnLabel.textContent = loading ? 'Gerando...' : '⚡ Gerar prompt cARCKHÉtográfico';
+      btnLabel.textContent = loading ? 'Gerando...' : '⚡ Gerar prompt cinematográfico';
       btnSpinner.classList.toggle('hidden', !loading);
       loadingState.classList.toggle('hidden', !loading);
       if (loading) {
@@ -1149,7 +530,7 @@
       // Next scene suggestions (clickable)
       const nextContainer = document.getElementById('result-next');
       nextContainer.innerHTML = '';
-      const labels = ['Continuaçêo', 'Contraste', 'Close/detalhe', 'Reveal/transiçêo'];
+      const labels = ['Continuação', 'Contraste', 'Close/detalhe', 'Reveal/transição'];
       (data.next_scene_suggestions || []).slice(0, 4).forEach((s, i) => {
         const card = document.createElement('button');
         card.className = 'text-left p-4 bg-dark-900/60 hover:bg-dark-700 border border-dark-600 hover:border-primary/40 rounded-lg transition-all group';
@@ -1415,8 +796,45 @@
     // ESC fecha settings
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeSettings();
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

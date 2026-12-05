@@ -131,7 +131,7 @@ techniques:   ["natural practical lighting", "unscripted micro-expressions",
 
 ## Fallback inventivo
 
-Quando nenhum dos 6 core se encaixa mas a cena evoca um estilo cARCKHÉtográfico famoso, o modelo deve **inventar um gênero novo** em CAPS seguindo o padrêo `<REFERENCE> <STYLE>`.
+Quando nenhum dos 6 core se encaixa mas a cena evoca um estilo cinematográfico famoso, o modelo deve **inventar um gênero novo** em CAPS seguindo o padrêo `<REFERENCE> <STYLE>`.
 
 **Exemplos permitidos:**
 - `LYNCH SURREAL` — surrealismo David Lynch (cortinas vermelhas, luz verde, slow ambient dread)
@@ -139,7 +139,7 @@ Quando nenhum dos 6 core se encaixa mas a cena evoca um estilo cARCKHÉtográfic
 - `MIYAZAKI PASTORAL` — estética Studio Ghibli (céu azul com nuvens grandes, vento no cabelo)
 - `KUBRICK SYMMETRIC` — simetria Kubrick (one-point perspective, geometria rígida)
 - `WONG KAR WAI NEON` — Wong Kar Wai (slow motion, neon, solidêo urbana)
-- `GLAUBER ROCHA ARIDO` — cARCKHÉ novo brasileiro (alto contraste, ventos do sertêo)
+- `GLAUBER ROCHA ARIDO` — cinema novo brasileiro (alto contraste, ventos do sertêo)
 
 **Instruçêo ao modelo:** use o nome do diretor/estilo em CAPS, preencha `color_system`, `camera_style` e `techniques` baseado no conhecimento visual desse estilo.
 
@@ -148,7 +148,7 @@ Quando nenhum dos 6 core se encaixa mas a cena evoca um estilo cARCKHÉtográfic
 ## Routing rules (ordem de prioridade)
 
 1. **Match pelo PRIMEIRO** preset cujos triggers se encaixam na descriçêo.
-2. **Se nenhum core encaixa** mas a cena evoca estilo cARCKHÉtográfico famoso → invente via fallback.
+2. **Se nenhum core encaixa** mas a cena evoca estilo cinematográfico famoso → invente via fallback.
 3. **Default de escala**: cenas épicas/grandes sem trigger específico → `ARCKHÉ EPIC`.
 4. **Default de intimidade**: cenas pessoais/calmas sem trigger específico → `ARCKHÉ INTIMIST`.
 5. **Override urbano**: qualquer cena de cotidiano urbano, mesmo que caiba em outro preset, prefere `ARCKHÉ URBAN PULSE` quando o movimento da cidade é central.
@@ -174,7 +174,7 @@ LINE 1 (literal opening, always):
 [6s] <climax framing>. <moment of pause 1-2s — brief quiet — frozen micro-detail>
      — return to natural motion as <return event>.
      Phase 3 audio: full emotional resolution with layered sound.
-     CARCKHÉtic 2.39:1 aspect ratio.
+     Cinematic 2.39:1 aspect ratio.
 ```
 
 ### Diferenças vs. template do material de referência
@@ -186,7 +186,7 @@ LINE 1 (literal opening, always):
 | [3s] audio | "single low brass chord arrives, building tension" | **"ambient music enters softly, building subtle tension"** — menos dramático, mais versátil |
 | [6s] técnica | "STOP MOTION X-seconds — complete audio silence — explosive snap-back" | **"moment of pause 1-2s — brief quiet — frozen micro-detail — return to natural motion"** — mais suave, menos datado |
 | [6s] audio | "full orchestral score crescendo with 3x audio density" | **"full emotional resolution with layered sound"** — sem obrigar orquestra |
-| Fechamento | "Anamorphic 2.39:1" | **"CARCKHÉtic 2.39:1 aspect ratio"** — mesma coisa, linguagem menos técnica |
+| Fechamento | "Anamorphic 2.39:1" | **"Cinematic 2.39:1 aspect ratio"** — mesma coisa, linguagem menos técnica |
 
 **Justificativa das mudanças:** O template original foi validado contra Seedance 1.x e é datado (STOP MOTION virou assinatura overused, brass chord é muito específico). A versêo ARCKHÉ mantém o que é técnica universal (`same character`, 3 beats, 3 fases de áudio, 2.39:1) mas substitui os elementos autorais do produto estudado por variações mais flexíveis e atemporais.
 

@@ -1,6 +1,6 @@
 # ARCKHÉ Prompt Engine
 
-> Gerador estruturado de prompts cARCKHÉtográficos para Seedance 2.0.
+> Gerador estruturado de prompts cinematográficos para Seedance 2.0.
 > Taxonomia autoral ARCKHÉ v1.0 · Powered by Claude Sonnet 4.6 · Deploy na Vercel.
 
 Transforma descriçêo em português/inglês → prompt estruturado de 300-450 palavras pronto para colar na fal.ai ou kie.ai.
@@ -146,7 +146,7 @@ Abra `http://localhost:3000` no navegador. O app deve estar rodando. 🎉
 
 1. Abra `http://localhost:3000`
 2. Clique em um dos botões de exemplo (ex: "Épico") — vai preencher a textarea
-3. Clique em **"Gerar prompt cARCKHÉtográfico"**
+3. Clique em **"Gerar prompt cinematográfico"**
 4. Espere ~15-30 segundos (primeira vez é mais lenta por causa do cold start)
 5. Resultado estruturado deve aparecer com:
    - Categoria ARCKHÉ (ex: `ARCKHÉ EPIC`)
@@ -251,7 +251,7 @@ Na prática: **~R$ 0,12 por prompt** gerado após warmup. Com um markup comercia
 
 O arquivo `api/generate.ts` contém o system prompt em 8 camadas (padrêo do módulo 3.3 do curso):
 
-1. **ROLE** — "You are an ARCKHÉ CARCKHÉtic Prompt Engineer"
+1. **ROLE** — "You are an ARCKHÉ Cinematic Prompt Engineer"
 2. **OUTPUT SCHEMA** — 7 campos forçados via tool use
 3. **PRESETS** — os 6 ARCKHÉ (EPIC, INTIMIST, URBAN PULSE, ELEMENTAL, DREAM, DOCUMENTARY)
 4. **ROUTING RULES** — match + fallback inventivo + defaults
