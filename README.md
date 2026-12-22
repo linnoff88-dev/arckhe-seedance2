@@ -1,23 +1,24 @@
-[![arckhe-seedance2 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-seedance2/)
-
 # arckhe-seedance2 — ARCKHÉ AI
 
-Conteúdo do ecossistema **ARCKHÉ AI** publicado neste repositório.
+[![arckhe-seedance2](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-seedance2/)
 
-**URL:** https://linnoff88-dev.github.io/arckhe-seedance2/
+**Conteúdo completo:** [https://linnoff88-dev.github.io/arckhe-seedance2/](https://linnoff88-dev.github.io/arckhe-seedance2/)
 
-## Estrutura
+## O que há neste repositório
 
-| Pasta | Conteúdo |
-|---|---|
-| `app/` | Conteúdo publicado |
-| `curso/` | Conteúdo publicado |
+- `PLANO.md`
+- `app`
+- `curso`
+- `index.html`
 
-## Navegação
+## Na mesma família (N2)
 
-- [Página publicada](https://linnoff88-dev.github.io/arckhe-seedance2/)
-- [Repositório](https://github.com/linnoff88-dev/arckhe-seedance2)
+Outros projetos do núcleo **N2** — Produção de vídeo — fábricas, motores e pipelines:
+
+- [magi2](https://linnoff88-dev.github.io/arckhe-magi2/guia/)
+- [microdramas-auto](https://linnoff88-dev.github.io/arckhe-microdramas-auto/guia/)
+- [formacao-cinema-ia-fabrica-v72](https://linnoff88-dev.github.io/arckhe-formacao-cinema-ia-fabrica-v72/guia/)
 
 ---
 
-ARCKHÉ AI · [linnoff88-dev/arckhe-seedance2](https://github.com/linnoff88-dev/arckhe-seedance2)
+ARCKHÉ AI · [arckhe-seedance2](https://github.com/linnoff88-dev/arckhe-seedance2)
